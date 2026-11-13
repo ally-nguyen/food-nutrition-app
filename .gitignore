@@ -1,0 +1,13 @@
+# dataset (too big for GitHub; Cell 2 re-downloads it)
+data/
+
+# Python environments and caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# trained model files
+*.pt
+
+# Mac system files
+.DS_Store
