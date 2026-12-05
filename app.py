@@ -1,6 +1,7 @@
 # app.py
 # A simple web app: upload a meal photo -> the model guesses the food (top 3)
-# -> the app shows the estimated nutrition for that food.
+# -> the app shows the estimated nutrition for that food, plus a Grad-CAM
+# heatmap of which part of the photo the model focused on.
 # Run it from the food-nutrition-app folder with:   python app.py
 
 import gradio as gr
@@ -25,6 +26,7 @@ CONFIDENCE_THRESHOLD = 0.60
 # --- Load our best model (MobileNetV3, trained earlier in the notebook) ---------
 model = get_mobilenet(num_classes=10)
 model.load_state_dict(torch.load("models/mobilenet_frozen.pt", map_location="cpu"))
+model.eval()
 
 # Grad-CAM needs gradients to flow back through the model's layers.
 # During training we froze those layers, so we switch gradients back on here.
