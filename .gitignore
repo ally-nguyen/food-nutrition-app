@@ -8,6 +8,7 @@ __pycache__/
 
 # trained model files
 *.pt
+!models/mobilenet_frozen.pt
 
 # Mac system files
 .DS_Store

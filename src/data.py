@@ -94,12 +94,14 @@ def download_food_images(classes, data_folder):
     print(f"Done! train: {len(train_names)}, val: {len(val_names)}, test: {len(test_names)} images")
 
 
-def make_loaders(data_folder, img_size, batch_size=32):
+def make_loaders(data_folder, img_size, batch_size=32, augment=True):
     """
     Returns three DataLoaders (train, val, test).
     A DataLoader hands the model images in small groups ("batches") instead
     of all 10,000 at once.
     img_size: 128 for our small CNN, 224 for the pretrained models.
+    augment: True = randomly change training photos; False = no changes (for the augmentation test).
+
     """
     # Training images get random changes (crop, flip, color) every time they
     # are loaded. This is "data augmentation": the model sees slightly
@@ -119,6 +121,10 @@ def make_loaders(data_folder, img_size, batch_size=32):
         transforms.ToTensor(),
         transforms.Normalize(MEAN, STD),
     ])
+
+    # Augmentation test: if augment=False, training photos are NOT randomly changed.
+    if not augment:
+        train_transform = test_transform
 
     # ImageFolder reads folders like train/pizza/*.jpg and uses the
     # folder name ("pizza") as the label.
