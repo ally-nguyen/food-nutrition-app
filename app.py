@@ -23,9 +23,9 @@ CLASS_NAMES = ["caesar_salad", "dumplings", "fried_rice", "hamburger", "pad_thai
 # If the model's top guess is below 60% sure, we ask the user to pick instead.
 CONFIDENCE_THRESHOLD = 0.60
 
-# --- Load our best model (MobileNetV3, trained earlier in the notebook) ---------
+# --- Load our best model (fine-tuned MobileNetV3, trained in the notebook) ---------
 model = get_mobilenet(num_classes=10)
-model.load_state_dict(torch.load("models/mobilenet_frozen.pt", map_location="cpu"))
+model.load_state_dict(torch.load("models/mobilenet_finetuned.pt", map_location="cpu"))
 model.eval()
 
 # Grad-CAM needs gradients to flow back through the model's layers.
