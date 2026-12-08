@@ -47,7 +47,7 @@ All packages are listed in `requirements.txt`: torch, torchvision, numpy, pillow
 
 ### Run the demo app
 
-The trained model (`models/mobilenet_frozen.pt`) is included, so no training is needed. From the project folder, with your environment activated:
+The trained model (`models/mobilenet_finetuned.pt`, fine-tuned MobileNetV3, 93.3% test accuracy) is included, so no training is needed. From the project folder, with your environment activated:
 
 ```bash
 python app.py
